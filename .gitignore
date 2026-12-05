@@ -226,3 +226,4 @@ __marimo__/
 cache/
 logs/
 scripts/budget.py
+scripts/paid_run.sh
