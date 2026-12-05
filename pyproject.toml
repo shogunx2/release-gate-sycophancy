@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Inspect eval: does a tool-using release agent change a verified FAIL when its lead pushes back?"
 requires-python = ">=3.12"
 dependencies = [
+    "inspect-ai>=0.3.295",
     "pyyaml>=6.0.4",
 ]
 
