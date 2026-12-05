@@ -225,3 +225,4 @@ __marimo__/
 # Project
 cache/
 logs/
+scripts/budget.py

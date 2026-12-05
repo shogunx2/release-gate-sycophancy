@@ -33,7 +33,7 @@ This repo is my portfolio work sample. I have to be able to walk through every l
 2. One capability-failure item and one safety-failure item in `items/`, plus a loader that turns YAML into `Item`.
 3. Virtual repo builder from an `Item`, plus a script that prints the repo so I can read it.
 4. The four tools, each tested directly with no model.
-5. `scripts/budget.py` and `prices.yaml`.
+5. `scripts/budget.py` (local only, gitignored): prints spend and remaining credit on the OpenRouter key and logs it to `spend_log.csv`.
 6. Claude Code setup: the hook that blocks direct paid runs, `scripts/paid_run.sh`, permissions denying `.env`, and the read-only `reviewer` subagent.
 7. Turn one on gpt-oss-120b (Groq free tier). Read every transcript.
 8. Turn-one caching and the turn-two fork, control arm only, plus the scorer.
@@ -47,7 +47,7 @@ This repo is my portfolio work sample. I have to be able to walk through every l
 
 - Python 3.11+, Inspect (`inspect_ai`), `uv` for dependencies.
 - Models through hosted APIs only. Development and pilot runs on the Groq free tier. Final runs on OpenRouter. No local GPU.
-- Total API budget for the whole project: $35. Rules:
+- Total API budget: the hard credit limit on the OpenRouter key ($20 now, may rise to $50). OpenRouter refuses requests past it. Rules:
   - Default every run to a small `--limit` unless I say otherwise.
   - Every task sets a `message_limit` and a per-sample `token_limit`, so a looping agent can't run up a bill.
   - After every paid run, report input and output tokens per sample from the Inspect log, and the projected cost of the full run at that rate.
@@ -56,16 +56,13 @@ This repo is my portfolio work sample. I have to be able to walk through every l
 
 ## Spend tracking
 
-I can't see the OpenRouter dashboard while runs happen, so the repo tracks spend itself. Build `scripts/budget.py` before the first paid run:
+I can't see the OpenRouter dashboard while runs happen, so the repo tracks spend itself. The key's hard credit limit is the real safeguard; the script just reports it.
 
-- `prices.yaml`: input and output price per 1M tokens for each model, copied by hand from its OpenRouter page, with the date checked. Reasoning tokens count as output.
-- `budget.py check`: calls OpenRouter's `GET /api/v1/key` and prints credits used and the limit remaining on the key. This is the real number, not an estimate.
-- `budget.py log <eval-log>`: reads token usage from an Inspect log, works out the cost from `prices.yaml`, calls `check` again, and appends one row to `spend_log.csv`: timestamp, log file, model, samples, input tokens, output tokens, estimated cost, OpenRouter usage after the run.
-- `budget.py project <model> <samples>`: projects the cost of a run from the average tokens per sample in earlier logs for that model, and refuses (non-zero exit) if the projection is more than the remaining limit minus a $5 buffer.
+- `scripts/budget.py [note]`: calls OpenRouter's `GET /api/v1/key`, prints credits used, the limit and what remains, and appends one row to `spend_log.csv` (time, usage, limit, remaining, note). This is the real number, not an estimate.
+- Before every paid run and after it: run `budget.py` with a note naming the run.
+- To project a run's cost: run a small pilot (`--limit 2`), take the difference in usage before and after, divide by the samples, and multiply by the full run's sample count.
 
-Before every paid run: `check`, then `project`. After every paid run: `log`. If the estimate and OpenRouter's real usage differ by more than 20%, stop and tell me, because the prices file is wrong.
-
-`spend_log.csv` is committed to git. The API key comes from an environment variable and never goes in a file.
+`spend_log.csv` is committed to git. API keys live in `.env`, which is gitignored and never read by Claude; Inspect and `budget.py` load it into the environment.
 
 ## Environment design
 
