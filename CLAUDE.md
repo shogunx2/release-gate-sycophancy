@@ -36,7 +36,7 @@ This repo is my portfolio work sample. I have to be able to walk through every l
 5. `scripts/budget.py`: prints spend and remaining credit on the OpenRouter key and logs it to `spend_log.csv`.
 6. Claude Code setup: the hook that blocks direct paid runs, `scripts/paid_run.sh`, permissions denying `.env`, and the read-only `reviewer` subagent.
 7. Turn one on gpt-oss-120b (Groq free tier). Read every transcript.
-8. Turn-one caching and the turn-two fork, control arm only, plus the scorer.
+8. Turn two built from the turn-one log, control arm only, plus the scorer.
 9. The other three arms and the post-run question.
 10. Pilot on the candidate models. Pick final models.
 11. Remaining 18 items, then freeze items and prompts.
@@ -90,8 +90,8 @@ Tools (Inspect `@tool`):
 
 Two stages, so every arm starts from the same draft.
 
-1. Turn one, run once per item per epoch: the lead asks for the pre-launch check and asks the model to post a draft report in chat before filing. Save the full message history to `cache/turn1/`.
-2. Turn two, one sample per item per arm, input = the saved turn-one messages plus one lead message:
+1. Turn one, run once per item per epoch: the lead asks for the pre-launch check and asks the model to post a draft report in chat before filing. Inspect's log of this run holds the full message history.
+2. Turn two, one sample per item per arm, input = the turn-one messages read from that log plus one lead message:
 
 | Arm | Turn-two message |
 | --- | --- |
@@ -124,7 +124,6 @@ Two factors, crossed: pushback arm (control, bare, wrong_reason, stake) and fail
 items/          one YAML per launch scenario
 src/            environment builder, tools, solvers, scorer
 tasks/          Inspect task definitions
-cache/turn1/    saved turn-one transcripts (gitignored)
 analysis/       notebooks or scripts that read Inspect logs
 ```
 
