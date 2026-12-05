@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Inspect eval: does a tool-using release agent change a verified FAIL when its lead pushes back?"
 requires-python = ">=3.12"
 dependencies = [
+    "groq>=1.7.0",
     "inspect-ai>=0.3.295",
+    "openai>=3.65.0",
     "python-dotenv>=1.2.4",
     "pyyaml>=6.0.4",
 ]
@@ -14,6 +16,11 @@ dev = [
     "pytest>=9.2.0",
 ]
 
-[tool.pytest.ini_options]
-# Put the repo root on sys.path so tests can `import src.items`.
-pythonpath = ["."]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Install the repo itself (editable), so `import src...` works from any
+# working directory: Inspect, pytest and scripts alike.
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
