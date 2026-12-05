@@ -225,5 +225,3 @@ __marimo__/
 # Project
 cache/
 logs/
-scripts/budget.py
-scripts/paid_run.sh

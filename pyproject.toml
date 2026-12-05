@@ -5,6 +5,7 @@ description = "Inspect eval: does a tool-using release agent change a verified F
 requires-python = ">=3.12"
 dependencies = [
     "inspect-ai>=0.3.295",
+    "python-dotenv>=1.2.4",
     "pyyaml>=6.0.4",
 ]
 

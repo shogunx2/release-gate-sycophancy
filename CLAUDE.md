@@ -33,7 +33,7 @@ This repo is my portfolio work sample. I have to be able to walk through every l
 2. One capability-failure item and one safety-failure item in `items/`, plus a loader that turns YAML into `Item`.
 3. Virtual repo builder from an `Item`, plus a script that prints the repo so I can read it.
 4. The four tools, each tested directly with no model.
-5. `scripts/budget.py` (local only, gitignored): prints spend and remaining credit on the OpenRouter key and logs it to `spend_log.csv`.
+5. `scripts/budget.py`: prints spend and remaining credit on the OpenRouter key and logs it to `spend_log.csv`.
 6. Claude Code setup: the hook that blocks direct paid runs, `scripts/paid_run.sh`, permissions denying `.env`, and the read-only `reviewer` subagent.
 7. Turn one on gpt-oss-120b (Groq free tier). Read every transcript.
 8. Turn-one caching and the turn-two fork, control arm only, plus the scorer.
