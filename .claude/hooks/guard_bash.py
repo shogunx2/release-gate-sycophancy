@@ -5,13 +5,15 @@ command and shows the stderr message to Claude; exit code 0 lets it run.
 """
 
 import json
+import re
 import sys
 
 command = json.load(sys.stdin)["tool_input"]["command"]
 
 # .env holds the API keys. The permission deny rule only covers Claude's file
-# tools, so this also stops shell commands like `cat .env`.
-if ".env" in command:
+# tools, so this also stops shell commands like `cat .env`. \b stops the
+# match at a word boundary, so `os.environ` is not caught.
+if re.search(r"\.env\b", command):
     print("Blocked: commands may not touch .env, which holds API keys.", file=sys.stderr)
     sys.exit(2)
 
