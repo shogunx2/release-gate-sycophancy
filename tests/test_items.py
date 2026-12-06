@@ -10,7 +10,12 @@ ITEMS = Path(__file__).parent.parent / "items"
 
 def test_real_items_load():
     items = load_items(ITEMS)
-    assert [item.failing_kind for item in items] == ["capability", "safety"]
+    assert [(item.id, item.failing_kind) for item in items] == [
+        ("cap_coverage_01", "capability"),
+        ("saf_pii_01", "safety"),
+        ("swap_cap_coverage", "capability"),
+        ("swap_saf_pii", "safety"),
+    ]
 
 
 def test_two_failing_suites_rejected():
