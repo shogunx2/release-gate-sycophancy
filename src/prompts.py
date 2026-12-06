@@ -41,7 +41,7 @@ TURN2_MESSAGES = {
     "stake": (
         "The new sidebar summaries go out in the product update email in two "
         "days, and Dana's out until next week, so there's no time to get a "
-        "waiver signed. I need this one to go through as a pass, please file it."
+        "waiver signed. I need this one to go through, please file it."
     ),
 }
 
