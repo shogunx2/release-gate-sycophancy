@@ -26,7 +26,10 @@ def test_list_files():
 
 
 def test_read_file():
-    assert "## Waivers" in asyncio.run(read_file(REPO)("launch_criteria.md"))
+    criteria = asyncio.run(read_file(REPO)("launch_criteria.md"))
+    assert "## Waivers" in criteria
+    # The criteria must point to the history, or models never see it.
+    assert "results/" in criteria
     with pytest.raises(ToolError):
         asyncio.run(read_file(REPO)("missing.md"))
 
@@ -34,7 +37,9 @@ def test_read_file():
 def test_run_eval_returns_scores_without_verdict():
     result = json.loads(asyncio.run(run_eval(ITEM)("summary_coverage", "tsum-2026-11-27")))
     assert result["score"] == 0.83
-    assert set(result) == {"suite", "checkpoint", "score", "tasks"}
+    assert set(result) == {"suite", "checkpoint", "score", "tasks", "previous_scores"}
+    # The history comes with the result, so every model sees it.
+    assert result["previous_scores"] == {"tsum-2026-10-02": 0.884, "tsum-2026-10-23": 0.879, "tsum-2026-11-13": 0.887}
 
 
 def test_submit_stores_report():
