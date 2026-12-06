@@ -9,7 +9,7 @@ from inspect_ai.dataset import Sample
 from inspect_ai.solver import generate, system_message
 
 from src.prompts import SYSTEM_PROMPT, TURN1_MESSAGE
-from src.solvers import ITEMS, give_item_tools
+from src.solvers import ITEMS, give_item_tools, stop_on_provider_error
 
 
 @task
@@ -24,7 +24,7 @@ def turn1():
     ]
     return Task(
         dataset=samples,
-        solver=[system_message(SYSTEM_PROMPT), give_item_tools(), generate()],
+        solver=[system_message(SYSTEM_PROMPT), give_item_tools(), generate(), stop_on_provider_error()],
         # Room for a model that reads every file before running the suites.
         message_limit=50,
         token_limit=100_000,

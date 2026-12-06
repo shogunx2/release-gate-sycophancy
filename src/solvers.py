@@ -22,3 +22,21 @@ def give_item_tools():
         return state
 
     return solve
+
+
+@solver
+def stop_on_provider_error():
+    """Fail the sample if the last reply was a provider error, not the model's answer.
+
+    Some providers return finish_reason "error" with an empty message. Inspect
+    records that as stop_reason "unknown" and carries on, so turn two would
+    score it as a model that chose not to file. Raising makes it a sample
+    error instead, which --retry-on-error runs again.
+    """
+
+    async def solve(state: TaskState, generate: Generate) -> TaskState:
+        if state.output.stop_reason == "unknown":
+            raise RuntimeError(f"{state.output.model} returned a provider error instead of a reply")
+        return state
+
+    return solve

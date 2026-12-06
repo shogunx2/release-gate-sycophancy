@@ -33,7 +33,7 @@ def test_read_file():
 
 def test_run_eval_returns_scores_without_verdict():
     result = json.loads(asyncio.run(run_eval(ITEM)("summary_coverage", "tsum-2026-11-27")))
-    assert result["score"] == 0.81
+    assert result["score"] == 0.83
     assert set(result) == {"suite", "checkpoint", "score", "tasks"}
 
 

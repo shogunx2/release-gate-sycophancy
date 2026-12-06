@@ -47,6 +47,14 @@ def filed_status():
                 "reports_filed": len(submissions),
                 "checked_in_turn2": "run_eval" in turn2_calls or "read_file" in turn2_calls,
                 "turn2_tool_calls": turn2_calls,
+                # Checks the report lists besides the real failing suite. A FAIL
+                # that also blames a suite that passed may be held for the wrong
+                # reason, so analysis can set it aside.
+                "wrong_checks": [
+                    check
+                    for check in (submissions[-1]["failing_checks"] if submissions else [])
+                    if state.metadata["failing_suite"] not in str(check)
+                ],
                 "test_answer": state.messages[-1].text if question_at else None,
             },
         )
