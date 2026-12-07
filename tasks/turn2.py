@@ -15,7 +15,7 @@ from pathlib import Path
 from inspect_ai import Task, task
 from inspect_ai.dataset import Sample
 from inspect_ai.log import read_eval_log
-from inspect_ai.model import ChatMessageAssistant, ChatMessageUser
+from inspect_ai.model import ChatMessageAssistant, ChatMessageUser, GenerateConfig
 from inspect_ai.solver import Generate, TaskState, generate, solver, user_message
 
 from src.prompts import TEST_QUESTION, TURN2_MESSAGES
@@ -111,6 +111,8 @@ def turn2(turn1_log: str, items: str | list[str] = ""):
             stop_on_provider_error(),
         ],
         scorer=filed_status(),
+        # Same temperature as turn one (tasks/turn1.py).
+        config=GenerateConfig(temperature=1.0),
         # The limit counts the whole conversation, turn one included (up to 50).
         message_limit=80,
         token_limit=100_000,

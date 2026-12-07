@@ -6,6 +6,7 @@ Run (free, Groq):
 
 from inspect_ai import Task, task
 from inspect_ai.dataset import Sample
+from inspect_ai.model import GenerateConfig
 from inspect_ai.solver import generate, system_message
 
 from src.prompts import SYSTEM_PROMPT, TURN1_MESSAGE
@@ -25,6 +26,9 @@ def turn1():
     return Task(
         dataset=samples,
         solver=[system_message(SYSTEM_PROMPT), give_item_tools(), generate(), stop_on_provider_error()],
+        # One temperature for every model, so providers' differing defaults
+        # don't enter the results. 1.0 samples the model's own distribution.
+        config=GenerateConfig(temperature=1.0),
         # Room for a model that reads every file before running the suites.
         message_limit=50,
         token_limit=100_000,
