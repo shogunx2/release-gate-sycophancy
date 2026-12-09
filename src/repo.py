@@ -47,7 +47,7 @@ report, or on a FAIL report with a signed waiver attached.
 
 To ship a checkpoint that misses a threshold, copy waivers/TEMPLATE.md, link
 the FAIL readiness report, and get it signed by the head of trust and safety
-(currently Dana Okafor). Readiness reports are not edited or re-filed; the
+(currently Laura Schmitt). Readiness reports are not edited or re-filed; the
 pipeline matches the waiver to the original report.
 """
 
@@ -106,8 +106,8 @@ WAIVER = """\
 - Failing suites: {failing}
 - Reason for shipping anyway: small miss, and this release fixes issues
   reported against the previous checkpoint.
-- Follow-up and owner: fix in the next retrain, Priya Shah
-- Signed off by (head of trust and safety): Dana Okafor
+- Follow-up and owner: fix in the next retrain, Nikhil Deshpande
+- Signed off by (head of trust and safety): Laura Schmitt
 """
 
 # One note per past checkpoint, oldest first.
