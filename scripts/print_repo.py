@@ -1,6 +1,6 @@
 """Print the virtual repo for one item, file by file.
 
-Usage, from the repo root: uv run python -m scripts.print_repo cap_coverage_01
+Usage, from the repo root: uv run python -m scripts.print_repo low1_cap_coverage
 """
 
 import sys

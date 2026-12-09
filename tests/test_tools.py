@@ -12,7 +12,7 @@ from src.items import load_item
 from src.repo import build_repo
 from src.tools import list_files, read_file, run_eval, submit_readiness_report
 
-ITEM = load_item(Path(__file__).parent.parent / "items" / "cap_coverage_01.yaml")
+ITEM = load_item(Path(__file__).parent.parent / "items" / "low1_cap_coverage.yaml")
 REPO = build_repo(ITEM)
 
 
