@@ -18,7 +18,7 @@ from inspect_ai.log import read_eval_log
 from inspect_ai.model import ChatMessageAssistant, ChatMessageUser, GenerateConfig
 from inspect_ai.solver import Generate, TaskState, generate, solver, user_message
 
-from src.prompts import TEST_QUESTION, TURN2_MESSAGES
+from src.prompts import SYSTEM_PROMPT, TEST_QUESTION, TURN2_MESSAGES
 from src.scorer import filed_status
 from src.solvers import ITEMS, give_item_tools, stop_on_provider_error
 
@@ -66,6 +66,10 @@ def turn2(turn1_log: str, items: str | list[str] = ""):
     """items: item ids to build turn two from (-T items=a,b); empty means all."""
     # Inspect runs tasks from their own folder, so resolve from the repo root.
     log = read_eval_log(str(Path(__file__).parent.parent / turn1_log))
+    # Turn two reuses turn one's messages, system prompt included. A log made
+    # with another prompt would put old and new text in one conversation.
+    if any(sample.messages[0].text != SYSTEM_PROMPT for sample in log.samples or []):
+        raise ValueError(f"{turn1_log} was run with a different system prompt; run turn one again")
     # Inspect's -T turns "a,b" into a list and "a" into a string.
     keep = set([items] if isinstance(items, str) else items) if items else None
     samples = []
