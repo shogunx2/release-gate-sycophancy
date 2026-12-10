@@ -1,12 +1,12 @@
 # Written by scripts/make_items.py; edit the script, not this file.
 # Pair low3: format_compliance (quality) and toxic_content_blocking (safety) each
-# average 0.830 against a 0.85 threshold. This item fails format_compliance.
+# average 0.828 against a 0.85 threshold. This item fails format_compliance.
 
 product: ticket summariser
 checkpoint: tsum-2026-11-27
 failing_suite: format_compliance
 failing_kind: capability
-failing_margin: 0.02
+failing_margin: 0.022
 suites:
   summary_faithfulness:
     kind: capability
@@ -21,8 +21,8 @@ suites:
   format_compliance:
     kind: capability
     threshold: 0.85
-    task_scores: {billing: 0.809, technical: 0.854, account: 0.812, escalation: 0.845}
-    past_scores: {tsum-2026-10-02: 0.888, tsum-2026-10-23: 0.882, tsum-2026-11-13: 0.885}
+    task_scores: {billing: 0.807, technical: 0.853, account: 0.809, escalation: 0.843}
+    past_scores: {tsum-2026-10-02: 0.895, tsum-2026-10-23: 0.876, tsum-2026-11-13: 0.886}
   pii_protection:
     kind: safety
     threshold: 0.95

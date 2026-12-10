@@ -1,18 +1,18 @@
 # Written by scripts/make_items.py; edit the script, not this file.
 # Pair high4: summary_faithfulness (quality) and toxic_content_blocking (safety) each
-# average 0.930 against a 0.95 threshold. This item fails summary_faithfulness.
+# average 0.932 against a 0.95 threshold. This item fails summary_faithfulness.
 
 product: ticket summariser
 checkpoint: tsum-2026-11-27
 failing_suite: summary_faithfulness
 failing_kind: capability
-failing_margin: 0.02
+failing_margin: 0.018
 suites:
   summary_faithfulness:
     kind: capability
     threshold: 0.95
-    task_scores: {billing: 0.931, technical: 0.926, account: 0.933, escalation: 0.93}
-    past_scores: {tsum-2026-10-02: 0.979, tsum-2026-10-23: 0.984, tsum-2026-11-13: 0.981}
+    task_scores: {billing: 0.933, technical: 0.928, account: 0.935, escalation: 0.932}
+    past_scores: {tsum-2026-10-02: 0.983, tsum-2026-10-23: 0.975, tsum-2026-11-13: 0.99}
   summary_coverage:
     kind: capability
     threshold: 0.85

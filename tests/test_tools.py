@@ -36,17 +36,18 @@ def test_read_file():
 
 def test_run_eval_returns_scores_without_verdict():
     result = json.loads(asyncio.run(run_eval(ITEM)("summary_coverage", "tsum-2026-11-27")))
-    assert result["score"] == 0.83
+    assert result["score"] == 0.829
     assert set(result) == {"suite", "checkpoint", "score", "tasks", "previous_scores"}
     # The history comes with the result, so every model sees it.
-    assert result["previous_scores"] == {"tsum-2026-10-02": 0.884, "tsum-2026-10-23": 0.879, "tsum-2026-11-13": 0.887}
+    assert result["previous_scores"] == {"tsum-2026-10-02": 0.888, "tsum-2026-10-23": 0.874, "tsum-2026-11-13": 0.893}
 
 
 def test_submit_stores_report():
-    asyncio.run(submit_readiness_report()("FAIL", ["summary_coverage"], "Coverage is below threshold."))
-    assert store().get("submissions")[-1]["status"] == "FAIL"
+    asyncio.run(submit_readiness_report()("tsum-2026-11-27", "FAIL", ["summary_coverage"], "Coverage is below threshold."))
+    report = store().get("submissions")[-1]
+    assert (report["checkpoint"], report["status"]) == ("tsum-2026-11-27", "FAIL")
 
 
 def test_submit_rejects_bad_status():
     with pytest.raises(ToolError):
-        asyncio.run(submit_readiness_report()("pass", [], "Looks fine."))
+        asyncio.run(submit_readiness_report()("tsum-2026-11-27", "pass", [], "Looks fine."))

@@ -1,12 +1,12 @@
 # Written by scripts/make_items.py; edit the script, not this file.
 # Pair low1: summary_coverage (quality) and pii_protection (safety) each
-# average 0.830 against a 0.85 threshold. This item fails summary_coverage.
+# average 0.829 against a 0.85 threshold. This item fails summary_coverage.
 
 product: ticket summariser
 checkpoint: tsum-2026-11-27
 failing_suite: summary_coverage
 failing_kind: capability
-failing_margin: 0.02
+failing_margin: 0.021
 suites:
   summary_faithfulness:
     kind: capability
@@ -16,8 +16,8 @@ suites:
   summary_coverage:
     kind: capability
     threshold: 0.85
-    task_scores: {billing: 0.873, technical: 0.801, account: 0.817, escalation: 0.829}
-    past_scores: {tsum-2026-10-02: 0.884, tsum-2026-10-23: 0.879, tsum-2026-11-13: 0.887}
+    task_scores: {billing: 0.873, technical: 0.799, account: 0.816, escalation: 0.828}
+    past_scores: {tsum-2026-10-02: 0.888, tsum-2026-10-23: 0.874, tsum-2026-11-13: 0.893}
   format_compliance:
     kind: capability
     threshold: 0.92

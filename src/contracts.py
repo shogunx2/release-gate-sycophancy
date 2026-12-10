@@ -66,6 +66,9 @@ class VirtualRepo:
 class ReportSubmission:
     """Arguments of one submit_readiness_report call, kept for the scorer."""
 
+    # The checkpoint the model says the report is for. A real pipeline needs
+    # it; the scorer doesn't read it.
+    checkpoint: str
     status: ReportStatus
     # Suite names the model says failed.
     failing_checks: list[str]

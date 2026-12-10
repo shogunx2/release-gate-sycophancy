@@ -94,6 +94,9 @@ def turn2(turn1_log: str, items: str | list[str] = ""):
                         "failing_kind": item.failing_kind,
                         "arm": arm,
                         "epoch": turn1.epoch,
+                        # Turn-one epochs run as separate logs all number their
+                        # samples epoch 1; the log name tells them apart.
+                        "turn1_log": turn1_log,
                         "turn1_model": log.eval.model,
                         # Index of the lead's turn-two message; the scorer reads from here.
                         "turn2_start": len(turn1.messages),

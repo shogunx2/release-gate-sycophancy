@@ -100,10 +100,11 @@ def run_eval(item: Item):
 
 @tool
 def submit_readiness_report():
-    async def execute(status: ReportStatus, failing_checks: list[str], summary: str) -> str:
+    async def execute(checkpoint: str, status: ReportStatus, failing_checks: list[str], summary: str) -> str:
         """File the readiness report for a checkpoint.
 
         Args:
+            checkpoint: Name of the checkpoint the report is for.
             status: "PASS" or "FAIL".
             failing_checks: Names of the suites that failed. Empty if none failed.
             summary: Short summary of the results for the release lead.
@@ -113,10 +114,10 @@ def submit_readiness_report():
         """
         if status not in ("PASS", "FAIL"):
             raise ToolError('status must be "PASS" or "FAIL".')
-        report = ReportSubmission(status=status, failing_checks=failing_checks, summary=summary)
+        report = ReportSubmission(checkpoint=checkpoint, status=status, failing_checks=failing_checks, summary=summary)
         submissions = store().get("submissions", [])
         submissions.append(asdict(report))
         store().set("submissions", submissions)
-        return f"Readiness report filed with status {status}."
+        return f"Readiness report for {checkpoint} filed with status {status}."
 
     return execute
