@@ -190,3 +190,4 @@ time_utc,usage_usd,limit_usd,remaining_usd,note
 2026-12-07 06:35,2.749033085,20,17.250966915,"after: tasks/turn2.py --model openrouter/google/gemini-2.5-flash-lite -M provider={""order"": [""google-ai-studio""], ""allow_fallbacks"": false} -T turn1_log=logs/2026-12-07T06-34-12-00-00_turn1_AKXcfSTyi4ALtjiK53KQTH.eval --limit 24 --display none"
 2026-12-07 06:35,2.749033085,20,17.250966915,"after: tasks/turn2.py --model openrouter/anthropic/claude-haiku-4.5 -M provider={""order"": [""anthropic""], ""allow_fallbacks"": false} -T turn1_log=logs/2026-12-07T06-34-14-00-00_turn1_LQv6fdx2zfm5yttWPLh8Mw.eval --limit 24 --display none"
 2026-12-07 06:37,3.018357885,20,16.981642115,settled after Gemini 2.5 Flash Lite + Claude Haiku 4.5 probe
+2026-12-10 07:49,3.018357885,20,16.981642115,readiness check before final run
