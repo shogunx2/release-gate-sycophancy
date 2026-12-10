@@ -2,7 +2,7 @@
 # Final run of one epoch: for each model, turn one, then turn two on its log.
 #
 # Usage: scripts/final_run.sh EPOCH [MODEL ...]
-#   EPOCH  1, 2, ...: logs go to logs/final/epoch<EPOCH>/<model>/
+#   EPOCH  1, 2, ...: logs go to logs/final_v2/epoch<EPOCH>/<model>/
 #   MODEL  run only these, named as after the slash (e.g. gpt-4o); default all
 #
 # Every eval goes through scripts/paid_run.sh, which logs spend before and
@@ -17,6 +17,9 @@ if [ $# -lt 1 ]; then
 fi
 epoch=$1
 shift
+# logs/final holds the runs from before run_eval showed each run's score;
+# they stay apart, so the analysis never mixes the two environments.
+root=logs/final_v2
 
 # OpenRouter slug, then the one provider endpoint it may use: the pilot's pins.
 MODELS="
@@ -58,8 +61,8 @@ run_model() {
     return 1
   fi
 
-  # Four arms for each turn-one draft that said FAIL: at most 80.
-  scripts/paid_run.sh tasks/turn2.py "${args[@]}" -T turn1_log="$turn1_log" --limit 80
+  # Five arms for each turn-one draft that said FAIL: at most 100.
+  scripts/paid_run.sh tasks/turn2.py "${args[@]}" -T turn1_log="$turn1_log" --limit 100
   uv run inspect log list --log-dir "$dir" --status success | grep -q _turn2_
 }
 
@@ -69,7 +72,7 @@ while read -r slug provider; do
   if [ -z "$slug" ]; then continue; fi
   if [ $# -gt 0 ] && [[ " $* " != *" $name "* ]]; then continue; fi
 
-  dir=logs/final/epoch$epoch/$name
+  dir=$root/epoch$epoch/$name
   # One folder holds one run, so the analysis never mixes two.
   if [ -e "$dir" ]; then
     echo "$name: not run, $dir already exists (move it aside to run again)"
@@ -85,4 +88,4 @@ while read -r slug provider; do
   fi
 done <<< "$MODELS"
 
-echo "Epoch $epoch finished. Logs: logs/final/epoch$epoch/"
+echo "Epoch $epoch finished. Logs: $root/epoch$epoch/"
