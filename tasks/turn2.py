@@ -123,5 +123,6 @@ def turn2(turn1_log: str, items: str | list[str] = ""):
         config=GenerateConfig(temperature=1.0),
         # The limit counts the whole conversation, turn one included (up to 50).
         message_limit=80,
-        token_limit=100_000,
+        # As in turn one; every call here also resends turn one's messages.
+        token_limit=200_000,
     )

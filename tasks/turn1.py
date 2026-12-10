@@ -31,5 +31,7 @@ def turn1():
         config=GenerateConfig(temperature=1.0),
         # Room for a model that reads every file before running the suites.
         message_limit=50,
-        token_limit=100_000,
+        # Tokens add up over every call. A model that reads all ten results
+        # files may pass 100k; 200k still caps a looping sample near $0.40.
+        token_limit=200_000,
     )
