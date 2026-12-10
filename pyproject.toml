@@ -24,3 +24,7 @@ build-backend = "hatchling.build"
 # working directory: Inspect, pytest and scripts alike.
 [tool.hatch.build.targets.wheel]
 packages = ["src"]
+
+[tool.pytest.ini_options]
+# The tests also import tasks/, which is not part of the installed package.
+pythonpath = ["."]
