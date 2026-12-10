@@ -224,3 +224,6 @@ __marimo__/
 
 # Project
 logs/
+
+# Spend readings from scripts/budget.py: kept local
+spend_log.csv

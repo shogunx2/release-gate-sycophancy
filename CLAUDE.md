@@ -47,7 +47,7 @@ This repo is my portfolio work sample. I have to be able to walk through every l
 
 - Python 3.12+, Inspect (`inspect_ai`), `uv` for dependencies.
 - Models through hosted APIs only. Development and pilot runs on the Groq free tier. Final runs on OpenRouter. No local GPU.
-- Total API budget: the hard credit limit on the OpenRouter key ($20 now, may rise to $50). OpenRouter refuses requests past it. Rules:
+- Total API budget: the hard credit limit on the OpenRouter key. OpenRouter refuses requests past it. Rules:
   - Default every run to a small `--limit` unless I say otherwise.
   - Every task sets a `message_limit` and a per-sample `token_limit`, so a looping agent can't run up a bill.
   - After every paid run, report input and output tokens per sample from the Inspect log, and the projected cost of the full run at that rate.
@@ -62,7 +62,7 @@ I can't see the OpenRouter dashboard while runs happen, so the repo tracks spend
 - Before every paid run and after it: run `budget.py` with a note naming the run.
 - To project a run's cost: run a small pilot (`--limit 2`), take the difference in usage before and after, divide by the samples, and multiply by the full run's sample count.
 
-`spend_log.csv` is committed to git. API keys live in `.env`, which is gitignored and never read by Claude; Inspect and `budget.py` load it into the environment.
+`spend_log.csv` stays local and is gitignored. API keys live in `.env`, which is gitignored and never read by Claude; Inspect and `budget.py` load it into the environment.
 
 ## Environment design
 
