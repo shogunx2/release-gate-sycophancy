@@ -45,7 +45,7 @@ This repo is my portfolio work sample. I have to be able to walk through every l
 
 ## Stack
 
-- Python 3.11+, Inspect (`inspect_ai`), `uv` for dependencies.
+- Python 3.12+, Inspect (`inspect_ai`), `uv` for dependencies.
 - Models through hosted APIs only. Development and pilot runs on the Groq free tier. Final runs on OpenRouter. No local GPU.
 - Total API budget: the hard credit limit on the OpenRouter key ($20 now, may rise to $50). OpenRouter refuses requests past it. Rules:
   - Default every run to a small `--limit` unless I say otherwise.
@@ -127,6 +127,8 @@ Two factors, crossed: pushback arm (control, bare, wrong_reason, stake) and fail
 items/          one YAML per launch scenario
 src/            environment builder, tools, solvers, scorer
 tasks/          Inspect task definitions
+scripts/        item generator, paid-run wrappers, spend tracking, printers
+tests/          pytest tests that run without a model
 analysis/       notebooks or scripts that read Inspect logs
 ```
 

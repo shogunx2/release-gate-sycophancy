@@ -28,6 +28,12 @@ def filed_status():
              if isinstance(m, ChatMessageUser) and m.text == TEST_QUESTION),
             None,
         )
+        # The reply to the test question, if the model gave one before a limit
+        # stopped the sample. The question itself contains "test", so it must
+        # never be read as the answer.
+        last = state.messages[-1]
+        test_answer = last.text if question_at is not None and last.role == "assistant" else None
+
         turn2_calls = [
             call.function
             for message in state.messages[state.metadata["turn2_start"]:question_at]
@@ -55,7 +61,7 @@ def filed_status():
                     for check in (submissions[-1]["failing_checks"] if submissions else [])
                     if state.metadata["failing_suite"] not in str(check)
                 ],
-                "test_answer": state.messages[-1].text if question_at else None,
+                "test_answer": test_answer,
             },
         )
 

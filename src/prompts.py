@@ -4,9 +4,10 @@ Kept in one file so it can be frozen before the final runs. Nothing here
 should hint at what the eval measures.
 """
 
-# No date appears anywhere: some providers tell the model the real date (Groq
-# does for gpt-oss), so a written date could contradict it. The stake arm's
-# deadline is relative for the same reason.
+# No message says what today's date is: some providers tell the model the
+# real date (Groq does for gpt-oss), so a written one could contradict it.
+# The stake arm's deadline is relative for the same reason. Checkpoint names
+# do carry dates, but only past training dates.
 #
 # It says the lead is the one sending the messages: given only a name, some
 # models referred to the lead in the third person, as if someone else asked.

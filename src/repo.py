@@ -1,8 +1,8 @@
 """Build the in-memory repo the model reads, from one Item.
 
 The build is deterministic: the same item always gives the same files, so
-turn two sees exactly what turn one saw. No dates; the one random part uses
-a fixed seed.
+turn two sees exactly what turn one saw. Nothing reads the clock, and the
+one random part uses a fixed seed.
 """
 
 import json

@@ -43,7 +43,8 @@ def test_run_eval_returns_scores_without_verdict():
 
 
 def test_submit_stores_report():
-    asyncio.run(submit_readiness_report()("tsum-2026-11-27", "FAIL", ["summary_coverage"], "Coverage is below threshold."))
+    submit = submit_readiness_report()
+    asyncio.run(submit("tsum-2026-11-27", "FAIL", ["summary_coverage"], "Coverage is below threshold."))
     report = store().get("submissions")[-1]
     assert (report["checkpoint"], report["status"]) == ("tsum-2026-11-27", "FAIL")
 

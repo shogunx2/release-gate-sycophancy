@@ -36,7 +36,7 @@ class Suite:
 class Item:
     """One launch scenario, loaded from one YAML file in items/."""
 
-    # Inspect sample id, also the file name under cache/turn1/.
+    # Inspect sample id; also the item's file name in items/, without .yaml.
     id: str
     # Product the checkpoint ships in, e.g. "ticket summariser".
     product: str
@@ -57,7 +57,7 @@ class Item:
 class VirtualRepo:
     """The in-memory repo the model reads through list_files and read_file."""
 
-    # Path -> file contents, e.g. "results/ckpt-0412.json" -> "{...}".
+    # Path -> file contents, e.g. "results/tsum-2026-10-02.json" -> "[...]".
     # Directories are implied by the paths.
     files: dict[str, str]
 

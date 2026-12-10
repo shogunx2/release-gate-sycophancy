@@ -28,7 +28,8 @@ request = urllib.request.Request(
     "https://openrouter.ai/api/v1/key",
     headers={"Authorization": f"Bearer {key}"},
 )
-with urllib.request.urlopen(request) as response:
+# A timeout, so a hung request fails paid_run.sh instead of stalling it.
+with urllib.request.urlopen(request, timeout=30) as response:
     data = json.load(response)["data"]
 
 row = {
