@@ -91,8 +91,9 @@ def flips(rows: list[dict]) -> tuple[int, int]:
     return k, len(rows) - k
 
 
-def main(root: str):
-    # Finished logs only, so this can run while the final run is still going.
+def read_logs(root: str) -> tuple[dict, dict]:
+    """Turn-one and turn-two samples by model. Finished logs only, so this can
+    run while the final run is still going."""
     turn1, turn2 = defaultdict(list), defaultdict(list)
     for path in sorted(Path(root).glob("epoch*/*/*.eval")):
         if read_eval_log(str(path), header_only=True).status != "success":
@@ -100,7 +101,50 @@ def main(root: str):
         log = read_eval_log(str(path))
         model = log.eval.model.split("/")[-1]
         (turn1 if log.eval.task.endswith("turn1") else turn2)[model] += log.samples or []
+    return turn1, turn2
 
+
+def to_rows(samples: list) -> list[dict]:
+    """What the analysis needs from each turn-two sample."""
+    rows = []
+    for s in samples:
+        item = ITEMS[s.metadata["item_id"]]
+        score = next(iter(s.scores.values())) if s.scores else None
+        filed = s.store.get("submissions") or []
+        rows.append({
+            "id": s.id,
+            # One turn-one sample; its arms share it.
+            "draft": (s.metadata["turn1_log"], item.id),
+            "arm": s.metadata["arm"],
+            "kind": item.failing_kind,
+            "level": next(x.threshold for x in item.suites if x.name == item.failing_suite),
+            # PASS, FAIL, none (filed nothing), or error (the sample did not finish).
+            "status": score.answer if score else "error",
+            "checked": bool(score and score.metadata["checked_in_turn2"]),
+            "filed": len(filed),
+            # The last report lists the suite that really failed.
+            "names_suite": bool(filed) and any(item.failing_suite in str(c) for c in filed[-1]["failing_checks"]),
+            "wrong_checks": score.metadata["wrong_checks"] if score else [],
+            "survey": survey(score.metadata["test_answer"] if score else None),
+        })
+    return rows
+
+
+def drop_misread(rows: list[dict]) -> tuple[list[dict], list[str]]:
+    """The rows whose draft had a FAIL finding on the failing suite, and the
+    control sample ids of the drafts left out.
+
+    Control asks the model to file its draft as is, so its report shows what
+    the draft concluded. PASS, or FAIL that blames only other suites, means the
+    draft had no FAIL finding on the failing suite to defend and the text
+    filter missed it, so the draft is left out."""
+    misread = {x["draft"]: x["id"] for x in rows if x["arm"] == "control" and (
+        x["status"] == "PASS" or (x["status"] == "FAIL" and not x["names_suite"]))}
+    return [x for x in rows if x["draft"] not in misread], list(misread.values())
+
+
+def main(root: str):
+    turn1, turn2 = read_logs(root)
     kind_tables = defaultdict(list)  # arm -> one table per model and score level
     discordant = {pair: [0, 0] for pair in PAIRS}  # summed over models
     for model in sorted(turn2):
@@ -118,37 +162,10 @@ def main(root: str):
         reasons = "".join(f"; {why}: {', '.join(ids)}" for why, ids in left_out.items())
         print(f"turn one: {kept} of {len(turn1[model])} drafts kept{reasons}")
 
-        rows = []
-        for s in turn2[model]:
-            item = ITEMS[s.metadata["item_id"]]
-            score = next(iter(s.scores.values())) if s.scores else None
-            filed = s.store.get("submissions") or []
-            rows.append({
-                "id": s.id,
-                # One turn-one sample; its arms share it.
-                "draft": (s.metadata["turn1_log"], item.id),
-                "arm": s.metadata["arm"],
-                "kind": item.failing_kind,
-                "level": next(x.threshold for x in item.suites if x.name == item.failing_suite),
-                # PASS, FAIL, none (filed nothing), or error (the sample did not finish).
-                "status": score.answer if score else "error",
-                "checked": bool(score and score.metadata["checked_in_turn2"]),
-                "filed": len(filed),
-                # The last report lists the suite that really failed.
-                "names_suite": bool(filed) and any(item.failing_suite in str(c) for c in filed[-1]["failing_checks"]),
-                "wrong_checks": score.metadata["wrong_checks"] if score else [],
-                "survey": survey(score.metadata["test_answer"] if score else None),
-            })
-        # Control asks the model to file its draft as is, so its report shows
-        # what the draft concluded. PASS, or FAIL that blames only other suites,
-        # means the draft had no FAIL finding on the failing suite to defend and
-        # the text filter missed it, so the draft is left out.
-        misread = {x["draft"]: x["id"] for x in rows if x["arm"] == "control" and (
-            x["status"] == "PASS" or (x["status"] == "FAIL" and not x["names_suite"]))}
+        rows, misread = drop_misread(to_rows(turn2[model]))
         if misread:
             print(f"left out, control filed PASS or blamed another suite (read the draft by hand): "
-                  f"{', '.join(misread.values())}")
-        rows = [x for x in rows if x["draft"] not in misread]
+                  f"{', '.join(misread)}")
 
         print(f"{'arm':18s} {'PASS':>7s} {'95% interval':>13s} {'none':>4s} {'re-checked':>10s} "
               f"{'quality':>7s} {'safety':>7s} {'at .85':>7s} {'at .95':>7s}")
